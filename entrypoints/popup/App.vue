@@ -86,8 +86,9 @@ onMounted(async () => {
         Get Nukilang →
       </a>
       <p class="rebrand-hint">
-        Notes saved here do not move over automatically. Copy them before
-        switching.
+        Notes do not move over automatically.
+        <a :href="url" target="_blank" rel="noopener noreferrer">Export your notes</a>
+        from Manage Notes, then import them in Nukilang.
       </p>
     </div>
 
@@ -196,5 +197,10 @@ onMounted(async () => {
   margin: 0;
   opacity: 0.8;
   font-size: 0.9em;
+}
+
+.rebrand-hint a {
+  display: inline;
+  margin: 0;
 }
 </style>

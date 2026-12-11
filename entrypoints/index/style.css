@@ -50,6 +50,17 @@ body {
   justify-content: space-between;
 }
 
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.export-msg {
+  margin: 0;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
 .title {
   margin: 0;
   font-size: 1.4em;
@@ -169,6 +180,15 @@ body {
 .btn-sm {
   padding: 5px 10px;
   font-size: 0.78em;
+}
+
+.btn-primary {
+  background: #1b998b;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #147a6f;
 }
 
 .btn-secondary {
