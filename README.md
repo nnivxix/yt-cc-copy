@@ -35,14 +35,24 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
 
 ## Download
 
-<p align="center">
-    <a href="https://chromewebstore.google.com/detail/cidlldojliaggcdecnlipfdbopomeadi" target="_blank">
-        <img src="https://github.com/nnivxix/nukilang/blob/main/assets/chrome-extension.png?raw=true" alt="Chrome Web Store">
-    </a> 
-    <a href="https://addons.mozilla.org/en-US/firefox/addon/nukilang/" target="_blank">
-        <img src="https://github.com/nnivxix/nukilang/blob/main/assets/firefox-add-ons.png?raw=true" alt="Firefox Add-ons">
-    </a>
-</p>
+<table align="center">
+  <tr>
+    <th>Chrome</th>
+    <th>Firefox</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://chromewebstore.google.com/detail/cidlldojliaggcdecnlipfdbopomeadi" target="_blank">
+        <img src="/assets/chrome-web-store.png" alt="Chrome Web Store">
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://addons.mozilla.org/en-US/firefox/addon/nukilang/" target="_blank">
+        <img src="/assets/firefox-add-ons.png" alt="Firefox Add-ons">
+      </a>
+    </td>
+  </tr>
+</table>
 
 ## Development
 
