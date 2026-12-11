@@ -2,6 +2,16 @@
   <img src="public/icon/128.png" alt="Nukilang logo" width="96" height="96">
 </p>
 
+<p align="center">
+  <a href="https://github.com/nnivxix/nukilang/releases/latest"><img src="https://img.shields.io/github/v/release/nnivxix/nukilang?label=version" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/nnivxix/nukilang" alt="License"></a>
+  <a href="https://github.com/nnivxix/nukilang/commits"><img src="https://img.shields.io/github/last-commit/nnivxix/nukilang" alt="Last commit"></a>
+  <a href="https://github.com/nnivxix/nukilang/stargazers"><img src="https://img.shields.io/github/stars/nnivxix/nukilang" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white" alt="Vue 3">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/WXT-framework-67D55E" alt="WXT">
+</p>
+
 # Nukilang
 
 > **Heard it? Keep it.**
