@@ -72,7 +72,10 @@ onMounted(async () => {
 
 <template>
   <div class="container">
-    <h2 class="title">YT CC Copy <b v-if="isLocal">(Local Mode)</b></h2>
+    <h2 class="title">
+      <img class="title-logo" src="/icon/32.png" alt="" />
+      Nukilang <b v-if="isLocal">(Local Mode)</b>
+    </h2>
 
     <template v-if="isOnVideoPage">
       <div class="action-grid">
@@ -126,7 +129,7 @@ onMounted(async () => {
         </div>
       </div>
     </template>
-    <p v-else class="state-msg">Open a YouTube video to use YT CC Copy.</p>
+    <p v-else class="state-msg">Open a YouTube video to use Nukilang.</p>
 
     <div class="footer-message">
       <p v-if="errorText" class="error-text">

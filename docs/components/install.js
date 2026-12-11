@@ -21,7 +21,7 @@ class SiteInstall extends HTMLElement {
               />
               <span class="store-copy">
                 <strong>Chrome Web Store</strong>
-                <small>Install YT CC Copy for Chrome</small>
+                <small>Install Nukilang for Chrome</small>
               </span>
             </a>
             <a
@@ -37,7 +37,7 @@ class SiteInstall extends HTMLElement {
               />
               <span class="store-copy">
                 <strong>Firefox Add-ons</strong>
-                <small>Install YT CC Copy for Firefox</small>
+                <small>Install Nukilang for Firefox</small>
               </span>
             </a>
           </div>

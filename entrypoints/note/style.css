@@ -165,12 +165,12 @@ body {
 }
 
 .btn-primary {
-  background: #ff0000;
+  background: #1b998b;
   color: #fff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #cc0000;
+  background: #147a6f;
 }
 
 .btn-secondary {

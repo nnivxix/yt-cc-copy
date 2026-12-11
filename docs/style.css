@@ -4,8 +4,8 @@
   --surface-alt: #eef1f8;
   --text: #172033;
   --muted: #5a6478;
-  --accent: #ff0000;
-  --accent-dark: #cc0000;
+  --accent: #1b998b;
+  --accent-dark: #147a6f;
   --line: #d8deea;
   --radius: 14px;
   --shadow: 0 8px 24px rgba(20, 32, 60, 0.08);
@@ -66,10 +66,18 @@ site-changelog {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1.1rem;
   font-weight: 800;
   text-decoration: none;
   letter-spacing: 0.03em;
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
 }
 
 .nav-list {
@@ -142,6 +150,12 @@ h1 {
 .lead {
   margin: 0;
   max-width: 58ch;
+  color: var(--muted);
+}
+
+.name-origin {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 

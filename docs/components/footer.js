@@ -15,8 +15,8 @@ class SiteFooter extends HTMLElement {
       <footer class="site-footer" id="contact">
         <div class="container footer-row">
           <div>
-            <p style="font-size:14px;">&copy; ${new Date().getFullYear()} YT CC Copy. All rights reserved.</p>
-            <p>Built for fast caption workflows on YouTube.</p>
+            <p style="font-size:14px;">&copy; ${new Date().getFullYear()} Nukilang. All rights reserved.</p>
+            <p>Built for fast caption workflows on YouTube. <strong>Formerly YT CC Copy.</strong></p>
           </div>
           <nav aria-label="Footer navigation">
             <ul class="nav-list">

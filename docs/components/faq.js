@@ -6,9 +6,18 @@ class SiteFaq extends HTMLElement {
           <h2>FAQ</h2>
           <div class="faq-list">
             <details>
+              <summary>Is Nukilang the same as YT CC Copy?</summary>
+              <p>
+                Yes. Nukilang was <strong>formerly called YT CC Copy</strong> (YouTube CC Copy).
+                Only the name and look changed. It is the same extension, and
+                your saved notes and settings carry over automatically when it
+                updates.
+              </p>
+            </details>
+            <details>
               <summary>Which browsers are supported?</summary>
               <p>
-                YT CC Copy is published on the Chrome Web Store (Manifest V3)
+                Nukilang is published on the Chrome Web Store (Manifest V3)
                 and Firefox Add-ons (Manifest V2), so it works in Chrome,
                 Firefox, and Chromium-based browsers.
               </p>

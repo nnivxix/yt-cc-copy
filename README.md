@@ -1,4 +1,12 @@
-# YT CC Copy
+<p align="center">
+  <img src="public/icon/128.png" alt="Nukilang logo" width="96" height="96">
+</p>
+
+# Nukilang
+
+> **Heard it? Keep it.**
+
+**_Formerly YT CC Copy._** The name comes from **nukil** (to quote, to excerpt) + **language**.
 
 A browser extension that lets you copy YouTube closed captions (CC) to your clipboard and save them as notes per video.
 
