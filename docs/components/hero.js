@@ -10,7 +10,7 @@ class SiteHero extends HTMLElement {
                 class="version-badge"
                 href="./changelog.html"
                 title="See what's new"
-                >v0.4.0</a
+                >v0.5.0</a
               >
             </p>
             <h1>Heard it? Keep it.</h1>

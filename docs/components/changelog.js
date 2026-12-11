@@ -4,11 +4,17 @@
  */
 const RELEASES = [
   {
+    version: "0.5.0",
+    date: "2026-12-11",
+    added: [
+      "Import Notes button on the Manage Notes page that restores notes exported from YT CC Copy or Nukilang. Existing notes are never overwritten; new text is appended.",
+    ],
+  },
+  {
     version: "0.4.0",
     date: "2026-12-11",
     added: [
       "A website link (nukilang.hanasalabs.id) in the browser's extension details.",
-      "Import Notes button on the Manage Notes page that restores notes exported from YT CC Copy or Nukilang. Existing notes are never overwritten; new text is appended.",
     ],
     changed: [
       "YT CC Copy is now Nukilang, with a new name, logo, and teal color theme.",
