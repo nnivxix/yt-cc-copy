@@ -9,6 +9,7 @@ class SiteHeader extends HTMLElement {
             { href: "#features", label: "Features" },
             { href: "#install", label: "Install" },
             { href: "#faq", label: "FAQ" },
+            { href: "./changelog.html", label: "Changelog" },
           ]
         : [];
 

@@ -101,16 +101,19 @@ export function getTranslateLanguages(
   extraCodes: string[] = [],
 ): TranslateLanguage[] {
   let displayNames: Intl.DisplayNames | undefined;
+  let sortLocale: string | undefined = locale;
   try {
     displayNames = new Intl.DisplayNames([locale], { type: "language" });
   } catch {
-    // Intl.DisplayNames unavailable — fall back to raw codes.
+    // Intl.DisplayNames unavailable or invalid locale — fall back to raw
+    // codes and the default sort locale.
+    sortLocale = undefined;
   }
 
   const codes = Array.from(new Set([...LANGUAGE_CODES, ...extraCodes]));
   return codes
     .map((code) => ({ code, label: labelFor(displayNames, code) }))
-    .sort((a, b) => a.label.localeCompare(b.label, locale));
+    .sort((a, b) => a.label.localeCompare(b.label, sortLocale));
 }
 
 export function buildTranslateUrl(text: string, target: string): string {
