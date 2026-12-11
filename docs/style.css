@@ -420,7 +420,7 @@ h1 {
   color: var(--muted);
 }
 
-.release-group li + li {
+.release-group li+li {
   margin-top: 4px;
 }
 
