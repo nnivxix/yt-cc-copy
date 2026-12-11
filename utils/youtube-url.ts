@@ -10,7 +10,7 @@ export function isYouTubeVideoPage(url: string): boolean {
     const { hostname, pathname } = new URL(url);
     if (!isYouTubeHost(hostname)) return false;
     return (
-      pathname === "/watch" || pathname.startsWith("/embed/") || pathname === "/shorts/"
+      pathname === "/watch" || pathname.startsWith("/embed/") || pathname.startsWith("/shorts/")
     );
   } catch {
     return false;
