@@ -87,6 +87,18 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
   </tr>
 </table>
 
+## Moving from YT CC Copy
+
+Nukilang is a new store listing, so notes saved in YT CC Copy don't move over on their own. To bring them along:
+
+1. **Update YT CC Copy** to **0.3.2** or later (the popup shows a "YT CC Copy is now Nukilang" notice).
+2. In YT CC Copy, open **Manage Notes** and click **Export Notes**. This saves a file like `yt-cc-copy-notes-2026-12-12.json`.
+3. **Install Nukilang** from the Chrome Web Store or Firefox Add-ons (links above).
+4. In Nukilang, open **Manage Notes**, click **Import Notes**, and pick the exported file. You need Nukilang **0.5.0** or later.
+5. Once your notes show up in Nukilang, you can uninstall YT CC Copy.
+
+Importing never overwrites anything: new videos are added, and if a video already has a note in Nukilang, the imported text is appended to it. Importing the same file twice is safe. The export file stays on your computer and contains the full text of your notes, so keep it somewhere private.
+
 ## Development
 
 1. Clone the repository and install dependencies:
