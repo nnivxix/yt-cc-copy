@@ -28,7 +28,7 @@ class SiteHero extends HTMLElement {
               <a class="btn btn-primary" href="#install">Install Now</a>
               <a
                 class="btn btn-secondary"
-                href="https://github.com/nnivxix/yt-cc-copy"
+                href="https://github.com/nnivxix/nukilang"
                 target="_blank"
                 rel="noreferrer"
                 >View on GitHub

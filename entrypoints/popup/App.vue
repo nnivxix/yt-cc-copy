@@ -138,7 +138,7 @@ onMounted(async () => {
       <p>
         Report issues or request features on
         <a
-          href="https://github.com/nnivxix/yt-cc-copy/issues"
+          href="https://github.com/nnivxix/nukilang/issues"
           target="_blank"
           rel="noopener noreferrer"
           >GitHub.</a

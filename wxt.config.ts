@@ -12,7 +12,7 @@ export default defineConfig({
     permissions: ["storage", "tabs"],
     browser_specific_settings: {
       gecko: {
-        id: "yt-cc-copy@hanasa",
+        id: "nukilang@hanasa",
         data_collection_permissions: {
           required: ["none"],
           optional: [],

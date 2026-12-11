@@ -27,7 +27,7 @@ class SiteFooter extends HTMLElement {
               ${privacyLink}
               <li>
                 <a
-                  href="https://github.com/nnivxix/yt-cc-copy"
+                  href="https://github.com/nnivxix/nukilang"
                   target="_blank"
                   rel="noreferrer"
                   >GitHub

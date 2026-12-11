@@ -37,10 +37,10 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
 
 <p align="center">
     <a href="https://chromewebstore.google.com/detail/youtube-cc-copy/phogekaakimfbfjolkjcnlbjdoipjgnf?authuser=0&hl=en" target="_blank">
-        <img src="https://github.com/nnivxix/yt-cc-copy/blob/main/assets/chrome-extension.png?raw=true" alt="Chrome Web Store">
+        <img src="https://github.com/nnivxix/nukilang/blob/main/assets/chrome-extension.png?raw=true" alt="Chrome Web Store">
     </a> 
     <a href="https://addons.mozilla.org/en-US/firefox/addon/youtube-cc-copy/" target="_blank">
-        <img src="https://github.com/nnivxix/yt-cc-copy/blob/main/assets/firefox-add-ons.png?raw=true" alt="Firefox Add-ons">
+        <img src="https://github.com/nnivxix/nukilang/blob/main/assets/firefox-add-ons.png?raw=true" alt="Firefox Add-ons">
     </a>
 </p>
 
