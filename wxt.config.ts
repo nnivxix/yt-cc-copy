@@ -9,6 +9,7 @@ export default defineConfig({
       "Heard it? Keep it. Copy, translate, and save YouTube captions as notes per video. Formerly YouTube CC Copy.",
     version: "0.3.1",
     short_name: "Nukilang",
+    homepage_url: "https://nukilang.hanasalabs.id",
     permissions: ["storage", "tabs"],
     browser_specific_settings: {
       gecko: {
