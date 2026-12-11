@@ -21,6 +21,12 @@ body {
   padding: 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   font-family: "Nunito Sans", Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
@@ -221,6 +227,8 @@ h1 {
 
 .section {
   padding: 42px 0;
+  /* Keep the sticky header (min-height 70px) from covering the section top. */
+  scroll-margin-top: 70px;
 }
 
 .section-alt {
@@ -604,5 +612,10 @@ html.lightbox-open {
 
   .hero {
     padding-top: 44px;
+  }
+
+  /* The header stacks brand + nav on small screens, so it's taller. */
+  .section {
+    scroll-margin-top: 110px;
   }
 }
