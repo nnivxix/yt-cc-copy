@@ -10,20 +10,25 @@ class SiteHero extends HTMLElement {
                 class="version-badge"
                 href="./changelog.html"
                 title="See what's new"
-                >v0.3.2</a
+                >v0.5.0</a
               >
             </p>
-            <h1>Copy YouTube captions and keep notes per video.</h1>
+            <h1>Heard it? Keep it.</h1>
             <p class="lead">
-              YT CC Copy helps you capture visible closed captions instantly,
-              save them as notes, and reuse them later with clean one-click
-              actions.
+              Nukilang lets you copy YouTube captions and keep notes per video.
+              Capture visible closed captions instantly, save them as notes,
+              and reuse them later with clean one-click actions.
+            </p>
+            <p class="name-origin">
+              <strong>Nukilang</strong> = <em>nukil</em> (to quote, to
+              excerpt) + <em>language</em>.
+              <strong>Formerly YT CC Copy.</strong>
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#install">Install Now</a>
               <a
                 class="btn btn-secondary"
-                href="https://github.com/nnivxix/yt-cc-copy"
+                href="https://github.com/nnivxix/nukilang"
                 target="_blank"
                 rel="noreferrer"
                 >View on GitHub

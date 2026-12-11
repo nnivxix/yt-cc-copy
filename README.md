@@ -1,4 +1,22 @@
-# YT CC Copy
+<p align="center">
+  <img src="public/icon/128.png" alt="Nukilang logo" width="96" height="96">
+</p>
+
+<p align="center">
+  <a href="https://github.com/nnivxix/nukilang/releases/latest"><img src="https://img.shields.io/github/v/release/nnivxix/nukilang?label=version" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/nnivxix/nukilang" alt="License"></a>
+  <a href="https://github.com/nnivxix/nukilang/commits"><img src="https://img.shields.io/github/last-commit/nnivxix/nukilang" alt="Last commit"></a>
+  <a href="https://github.com/nnivxix/nukilang/stargazers"><img src="https://img.shields.io/github/stars/nnivxix/nukilang" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white" alt="Vue 3">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/WXT-framework-67D55E" alt="WXT">
+</p>
+
+# Nukilang
+
+> **Heard it? Keep it.**
+
+**_Formerly YT CC Copy._** The name comes from **nukil** (to quote, to excerpt) + **language**.
 
 A browser extension that lets you copy YouTube closed captions (CC) to your clipboard and save them as notes per video.
 
@@ -14,9 +32,32 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
 - **Edit Notes Inline** — Each note opens in its own editor page where you can edit text, save, copy, re-sync video metadata, delete, or jump back to the video on YouTube.
 - **Automatic Video Metadata Sync** — Video titles and thumbnails are fetched from YouTube's public oEmbed API on first open, then cached locally. A manual **Re-sync** action refreshes metadata on demand, tracked by a `syncedAt` timestamp.
 - **Broad YouTube URL Support** — Works across `/watch`, `/embed`, and `/shorts` URLs, including privacy-friendly `youtube-nocookie.com` embeds.
-- **Cross-Browser Support** — Officially published on the [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-cc-copy/phogekaakimfbfjolkjcnlbjdoipjgnf) (Manifest V3) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/youtube-cc-copy/) (Manifest V2), built on the WXT framework.
+- **Cross-Browser Support** — Officially published on the [Chrome Web Store](https://chromewebstore.google.com/detail/cidlldojliaggcdecnlipfdbopomeadi) (Manifest V3) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/nukilang/) (Manifest V2), built on the WXT framework.
 - **Local-First & Private** — All notes live in `browser.storage.local`. No servers, no accounts, no telemetry. Video metadata is fetched directly from YouTube's public oEmbed endpoint (no API key required). Caption data stays on your device unless you explicitly click **Translate**, which opens Google Translate with the caption text.
 - **Clean, Focused Popup UI** — One-click **Copy CC**, **Add to Note**, and **Translate** actions, a read-only note preview with clear empty state, contextual status feedback ("Copied", "Added", loading), inline error messages with auto-dismiss, and quick links to Manage/Edit Notes and GitHub issues.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/assets/screenshots/1-popup-on-video-page-2000.webp" alt="Nukilang popup open on a YouTube video" width="800">
+  <br>
+  <em>Copy, translate, or save visible captions straight from the popup.</em>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/2-manage-notes-2000.webp" alt="Manage Notes dashboard">
+      <br>
+      <em>Browse every saved note with its video thumbnail and title.</em>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/3-note-editor-2000.webp" alt="Note editor">
+      <br>
+      <em>Edit, copy, or re-sync a note in its own editor page.</em>
+    </td>
+  </tr>
+</table>
 
 ## Technical Highlights
 
@@ -27,14 +68,36 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
 
 ## Download
 
-<p align="center">
-    <a href="https://chromewebstore.google.com/detail/youtube-cc-copy/phogekaakimfbfjolkjcnlbjdoipjgnf?authuser=0&hl=en" target="_blank">
-        <img src="https://github.com/nnivxix/yt-cc-copy/blob/main/assets/chrome-extension.png?raw=true" alt="Chrome Web Store">
-    </a> 
-    <a href="https://addons.mozilla.org/en-US/firefox/addon/youtube-cc-copy/" target="_blank">
-        <img src="https://github.com/nnivxix/yt-cc-copy/blob/main/assets/firefox-add-ons.png?raw=true" alt="Firefox Add-ons">
-    </a>
-</p>
+<table align="center">
+  <tr>
+    <th>Chrome</th>
+    <th>Firefox</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://chromewebstore.google.com/detail/cidlldojliaggcdecnlipfdbopomeadi" target="_blank">
+        <img src="/assets/chrome-web-store.png" alt="Chrome Web Store">
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://addons.mozilla.org/en-US/firefox/addon/nukilang/" target="_blank">
+        <img src="/assets/firefox-add-ons.png" alt="Firefox Add-ons">
+      </a>
+    </td>
+  </tr>
+</table>
+
+## Moving from YT CC Copy
+
+Nukilang is a new store listing, so notes saved in YT CC Copy don't move over on their own. To bring them along:
+
+1. **Update YT CC Copy** to **0.3.2** or later (the popup shows a "YT CC Copy is now Nukilang" notice).
+2. In YT CC Copy, open **Manage Notes** and click **Export Notes**. This saves a file like `yt-cc-copy-notes-2026-12-12.json`.
+3. **Install Nukilang** from the Chrome Web Store or Firefox Add-ons (links above).
+4. In Nukilang, open **Manage Notes**, click **Import Notes**, and pick the exported file. You need Nukilang **0.5.0** or later.
+5. Once your notes show up in Nukilang, you can uninstall YT CC Copy.
+
+Importing never overwrites anything: new videos are added, and if a video already has a note in Nukilang, the imported text is appended to it. Importing the same file twice is safe. The export file stays on your computer and contains the full text of your notes, so keep it somewhere private.
 
 ## Development
 

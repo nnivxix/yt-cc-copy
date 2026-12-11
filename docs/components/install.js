@@ -10,7 +10,7 @@ class SiteInstall extends HTMLElement {
           <div class="store-grid">
             <a
               class="store-link"
-              href="https://chromewebstore.google.com/detail/youtube-cc-copy/phogekaakimfbfjolkjcnlbjdoipjgnf?authuser=0&hl=en"
+              href="https://chromewebstore.google.com/detail/cidlldojliaggcdecnlipfdbopomeadi"
               target="_blank"
               rel="noreferrer"
               aria-label="Install from Chrome Web Store"
@@ -21,12 +21,12 @@ class SiteInstall extends HTMLElement {
               />
               <span class="store-copy">
                 <strong>Chrome Web Store</strong>
-                <small>Install YT CC Copy for Chrome</small>
+                <small>Install Nukilang for Chrome</small>
               </span>
             </a>
             <a
               class="store-link"
-              href="https://addons.mozilla.org/en-US/firefox/addon/youtube-cc-copy/"
+              href="https://addons.mozilla.org/en-US/firefox/addon/nukilang/"
               target="_blank"
               rel="noreferrer"
               aria-label="Install from Firefox Add-ons"
@@ -37,7 +37,7 @@ class SiteInstall extends HTMLElement {
               />
               <span class="store-copy">
                 <strong>Firefox Add-ons</strong>
-                <small>Install YT CC Copy for Firefox</small>
+                <small>Install Nukilang for Firefox</small>
               </span>
             </a>
           </div>

@@ -48,6 +48,15 @@ body {
   font-weight: 600;
   letter-spacing: 0.02em;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.title-logo {
+  width: 20px;
+  height: 20px;
 }
 
 .action-grid {
@@ -75,12 +84,12 @@ body {
 }
 
 .btn-primary {
-  background: #ff0000;
+  background: #1b998b;
   color: #fff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #cc0000;
+  background: #147a6f;
 }
 
 .btn-secondary {

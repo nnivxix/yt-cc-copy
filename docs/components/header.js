@@ -7,6 +7,7 @@ class SiteHeader extends HTMLElement {
       page === "index"
         ? [
             { href: "#features", label: "Features" },
+            { href: "#screenshots", label: "Screenshots" },
             { href: "#install", label: "Install" },
             { href: "#faq", label: "FAQ" },
             { href: "./changelog.html", label: "Changelog" },
@@ -23,7 +24,7 @@ class SiteHeader extends HTMLElement {
       </style>
       <header class="site-header" id="top">
         <div class="container nav">
-          <a class="brand" href="${brandHref}" aria-label="YT CC Copy home">YT CC Copy</a>
+          <a class="brand" href="${brandHref}" aria-label="Nukilang home"><img src="./assets/logo.png" alt="" />Nukilang</a>
           <nav aria-label="Primary navigation">
             <ul class="nav-list">
               ${navLinks

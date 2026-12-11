@@ -61,6 +61,16 @@ body {
   opacity: 0.8;
 }
 
+.export-msg.is-error {
+  color: #f44336;
+  opacity: 1;
+}
+
+.empty-hint {
+  margin-top: 8px;
+  font-size: 0.9em;
+}
+
 .title {
   margin: 0;
   font-size: 1.4em;

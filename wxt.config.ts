@@ -4,14 +4,16 @@ import { defineConfig } from "wxt";
 export default defineConfig({
   modules: ["@wxt-dev/module-vue"],
   manifest: {
-    name: "YouTube CC Copy",
-    description: "Copy YouTube closed-captions (CC) to clipboard",
-    version: "0.3.2",
-    short_name: "YT CC Copy",
+    name: "Nukilang",
+    description:
+      "Heard it? Keep it. Copy, translate, and save YouTube captions as notes per video. Formerly YouTube CC Copy.",
+    version: "0.5.0",
+    short_name: "Nukilang",
+    homepage_url: "https://nukilang.hanasalabs.id",
     permissions: ["storage", "tabs"],
     browser_specific_settings: {
       gecko: {
-        id: "yt-cc-copy@hanasa",
+        id: "nukilang@hanasa",
         data_collection_permissions: {
           required: ["none"],
           optional: [],
