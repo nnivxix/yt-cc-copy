@@ -7,7 +7,7 @@ export default defineConfig({
     name: "Nukilang",
     description:
       "Heard it? Keep it. Copy, translate, and save YouTube captions as notes per video. Formerly YouTube CC Copy.",
-    version: "0.3.1",
+    version: "0.4.0",
     short_name: "Nukilang",
     homepage_url: "https://nukilang.hanasalabs.id",
     permissions: ["storage", "tabs"],

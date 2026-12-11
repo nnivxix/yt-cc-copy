@@ -2,7 +2,7 @@
   "name": "nukilang",
   "description": "Heard it? Keep it. Copy, translate, and save YouTube captions as notes per video.",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "wxt",
