@@ -9,9 +9,11 @@ class SiteFaq extends HTMLElement {
               <summary>Is Nukilang the same as YT CC Copy?</summary>
               <p>
                 Yes. Nukilang was <strong>formerly called YT CC Copy</strong> (YouTube CC Copy).
-                Only the name and look changed. It is the same extension, and
-                your saved notes and settings carry over automatically when it
-                updates.
+                Only the name and look changed; the features are the same.
+                Nukilang is a new store listing, so notes don't move over on
+                their own. Click <strong>Export Notes</strong> on YT CC Copy's
+                Manage Notes page, then <strong>Import Notes</strong> on
+                Nukilang's.
               </p>
             </details>
             <details>

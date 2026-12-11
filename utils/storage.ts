@@ -1,6 +1,6 @@
 import { browser } from "wxt/browser";
 
-const INDEX_KEY = "_yt_cc_notes_index";
+export const INDEX_KEY = "_yt_cc_notes_index";
 
 export interface NoteData {
   text: string;

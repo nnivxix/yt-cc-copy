@@ -12,6 +12,10 @@ import {
   exportNotes,
   exportFilename,
   downloadExport,
+  parseImport,
+  importNotes,
+  describeImport,
+  ImportError,
 } from "../../utils/notes-transfer";
 
 type Entry = [string, NoteData];
@@ -21,25 +25,65 @@ const loading = ref(true);
 const deleting = ref<string | null>(null);
 const resyncing = ref<string | null>(null);
 const exporting = ref(false);
-const exportMessage = ref("");
+const importing = ref(false);
+const transferMessage = ref("");
+const transferError = ref(false);
+const fileInput = ref<HTMLInputElement | null>(null);
 
-const EXPORT_SOURCE = "yt-cc-copy";
+const EXPORT_SOURCE = "nukilang";
+
+function showTransferMessage(text: string, isError = false) {
+  transferMessage.value = text;
+  transferError.value = isError;
+}
 
 async function handleExport() {
   exporting.value = true;
-  exportMessage.value = "";
+  showTransferMessage("");
   try {
     const data = await exportNotes(EXPORT_SOURCE);
     if (data.notes.length === 0) {
-      exportMessage.value = "No notes to export.";
+      showTransferMessage("No notes to export.");
       return;
     }
     downloadExport(data, exportFilename(EXPORT_SOURCE));
-    exportMessage.value = `Exported ${data.notes.length} note${data.notes.length === 1 ? "" : "s"}. Import this file in Nukilang.`;
+    showTransferMessage(
+      `Exported ${data.notes.length} note${data.notes.length === 1 ? "" : "s"}. Keep this file as a backup.`,
+    );
   } catch {
-    exportMessage.value = "Export failed. Please try again.";
+    showTransferMessage("Export failed. Please try again.", true);
   } finally {
     exporting.value = false;
+  }
+}
+
+function chooseImportFile() {
+  fileInput.value?.click();
+}
+
+async function handleImportFile(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  // Reset so picking the same file again still fires "change".
+  input.value = "";
+  if (!file) return;
+
+  importing.value = true;
+  showTransferMessage("");
+  try {
+    const parsed = parseImport(await file.text());
+    const result = await importNotes(parsed);
+    showTransferMessage(describeImport(result));
+    if (result.added || result.merged) await loadNotes();
+  } catch (error) {
+    showTransferMessage(
+      error instanceof ImportError
+        ? error.message
+        : "Import failed. Please try again.",
+      true,
+    );
+  } finally {
+    importing.value = false;
   }
 }
 
@@ -131,23 +175,47 @@ onMounted(loadNotes);
         <button
           class="btn btn-primary"
           :disabled="exporting"
-          title="Download all notes as a JSON file you can import in Nukilang"
+          title="Download all notes as a JSON backup file"
           @click="handleExport"
         >
           {{ exporting ? "Exporting…" : "Export Notes" }}
         </button>
+        <button
+          class="btn btn-secondary"
+          :disabled="importing"
+          title="Restore notes from a file exported by YT CC Copy or Nukilang"
+          @click="chooseImportFile"
+        >
+          {{ importing ? "Importing…" : "Import Notes" }}
+        </button>
+        <input
+          ref="fileInput"
+          type="file"
+          accept="application/json,.json"
+          hidden
+          @change="handleImportFile"
+        />
         <button class="btn btn-secondary" @click="loadNotes">Refresh</button>
       </div>
     </header>
 
-    <p v-if="exportMessage" class="export-msg" role="status">
-      {{ exportMessage }}
+    <p
+      v-if="transferMessage"
+      class="export-msg"
+      :class="{ 'is-error': transferError }"
+      role="status"
+    >
+      {{ transferMessage }}
     </p>
 
     <div v-if="loading" class="state-msg">Loading notes…</div>
 
     <div v-else-if="entries.length === 0" class="state-msg">
       No saved notes yet.
+      <p class="empty-hint">
+        Coming from YT CC Copy? Export your notes there, then use
+        <strong>Import Notes</strong> above.
+      </p>
     </div>
 
     <table v-else class="notes-table">

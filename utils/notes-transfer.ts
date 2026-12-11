@@ -1,5 +1,5 @@
 import { browser } from "wxt/browser";
-import type { NoteData } from "./storage";
+import { INDEX_KEY, type NoteData } from "./storage";
 
 /**
  * Notes backup file shared between YT CC Copy and Nukilang.
@@ -93,4 +93,137 @@ export function downloadExport(data: NotesExport, filename: string): void {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+/* ------------------------------------------------------------------ */
+/* Import                                                              */
+/* ------------------------------------------------------------------ */
+
+export class ImportError extends Error {}
+
+export interface ParsedImport {
+  notes: ExportedNote[];
+  /** Entries in the file that were not valid notes. */
+  invalid: number;
+}
+
+export interface ImportResult {
+  /** New notes created. */
+  added: number;
+  /** Existing notes that got the imported text appended. */
+  merged: number;
+  /** Notes already present with the same text. */
+  unchanged: number;
+  /** Entries in the file that were not valid notes. */
+  invalid: number;
+}
+
+function isValidVideoId(id: unknown): id is string {
+  return typeof id === "string" && id.length > 0 && !isInternalKey(id);
+}
+
+/** Validates a backup file's text and returns the notes it contains. */
+export function parseImport(text: string, now: Date = new Date()): ParsedImport {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new ImportError("This file is not valid JSON.");
+  }
+  if (
+    !data ||
+    typeof data !== "object" ||
+    (data as NotesExport).format !== EXPORT_FORMAT ||
+    !Array.isArray((data as NotesExport).notes)
+  ) {
+    throw new ImportError(
+      "This file is not a notes export from YT CC Copy or Nukilang.",
+    );
+  }
+  const file = data as NotesExport;
+  if (typeof file.version !== "number" || file.version > EXPORT_VERSION) {
+    throw new ImportError(
+      "This file was made by a newer version. Update Nukilang and try again.",
+    );
+  }
+
+  const iso = now.toISOString();
+  const notes: ExportedNote[] = [];
+  let invalid = 0;
+  for (const entry of file.notes as unknown[]) {
+    const videoId = (entry as ExportedNote | null)?.videoId;
+    const note = toNoteData(entry, iso);
+    if (!isValidVideoId(videoId) || !note) {
+      invalid++;
+      continue;
+    }
+    notes.push({ videoId, ...note });
+  }
+  return { notes, invalid };
+}
+
+/**
+ * Writes imported notes into local storage without losing anything:
+ * - new video → note is added as-is (timestamps and metadata kept)
+ * - existing video, imported text already contained → left unchanged
+ * - existing video, different text → imported text is appended
+ */
+export async function importNotes(
+  parsed: ParsedImport,
+  now: Date = new Date(),
+): Promise<ImportResult> {
+  const iso = now.toISOString();
+  const ids = parsed.notes.map((n) => n.videoId);
+  const stored = await browser.storage.local.get([...ids, INDEX_KEY]);
+  const index = new Set<string>((stored[INDEX_KEY] as string[]) ?? []);
+  const writes: Record<string, NoteData> = {};
+  const result: ImportResult = {
+    added: 0,
+    merged: 0,
+    unchanged: 0,
+    invalid: parsed.invalid,
+  };
+
+  for (const { videoId, ...incoming } of parsed.notes) {
+    // A file can repeat a video; build on what this import already wrote.
+    const existing =
+      writes[videoId] ?? toNoteData(stored[videoId], iso) ?? undefined;
+
+    if (!existing) {
+      writes[videoId] = incoming;
+      result.added++;
+    } else if (existing.text.includes(incoming.text)) {
+      result.unchanged++;
+    } else {
+      writes[videoId] = {
+        ...existing,
+        text: existing.text ? `${existing.text}\n\n${incoming.text}` : incoming.text,
+        title: existing.title ?? incoming.title,
+        thumbnailUrl: existing.thumbnailUrl ?? incoming.thumbnailUrl,
+        syncedAt: existing.syncedAt ?? incoming.syncedAt,
+        createdAt:
+          incoming.createdAt < existing.createdAt
+            ? incoming.createdAt
+            : existing.createdAt,
+        updatedAt: iso,
+      };
+      result.merged++;
+    }
+    index.add(videoId);
+  }
+
+  await browser.storage.local.set({ ...writes, [INDEX_KEY]: [...index] });
+  return result;
+}
+
+/** One-line summary of an import for the UI. */
+export function describeImport(result: ImportResult): string {
+  const plural = (n: number) => (n === 1 ? "note" : "notes");
+  const parts: string[] = [];
+  if (result.added) parts.push(`${result.added} new ${plural(result.added)} added`);
+  if (result.merged)
+    parts.push(`${result.merged} existing ${plural(result.merged)} updated`);
+  if (result.unchanged) parts.push(`${result.unchanged} already up to date`);
+  if (result.invalid) parts.push(`${result.invalid} skipped (invalid)`);
+  return parts.length ? `Import complete: ${parts.join(", ")}.` : "The file has no notes to import.";
 }

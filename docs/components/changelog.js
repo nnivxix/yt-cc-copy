@@ -8,12 +8,13 @@ const RELEASES = [
     date: "2026-12-11",
     added: [
       "A website link (nukilang.hanasalabs.id) in the browser's extension details.",
+      "Import Notes button on the Manage Notes page that restores notes exported from YT CC Copy or Nukilang. Existing notes are never overwritten; new text is appended.",
     ],
     changed: [
       "YT CC Copy is now Nukilang, with a new name, logo, and teal color theme.",
       "The landing page moved to nukilang.hanasalabs.id.",
-      "On Firefox, Nukilang is published as a new add-on, so notes saved in YT CC Copy do not carry over.",
-    ]
+      "Nukilang is published as a new listing on Chrome and Firefox, so notes saved in YT CC Copy do not carry over automatically.",
+    ],
   },
   {
     version: "0.3.2",
