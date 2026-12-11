@@ -6,7 +6,7 @@ class SiteHero extends HTMLElement {
           <div>
             <p class="eyebrow">
               Browser Extension
-              <span class="version-badge">v0.3.0</span>
+              <span class="version-badge">v0.3.1</span>
             </p>
             <h1>Copy YouTube captions and keep notes per video.</h1>
             <p class="lead">
