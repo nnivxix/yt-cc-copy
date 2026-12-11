@@ -13,6 +13,17 @@ const RELEASES = [
       "YT CC Copy is now Nukilang, with a new name, logo, and teal color theme.",
       "The landing page moved to nukilang.hanasalabs.id.",
       "On Firefox, Nukilang is published as a new add-on, so notes saved in YT CC Copy do not carry over.",
+    ]
+  },
+  {
+    version: "0.3.2",
+    date: "2026-12-11",
+    added: [
+      "Export Notes button on the Manage Notes page that saves all your notes as a JSON file you can import in Nukilang.",
+      "A notice in the popup that YT CC Copy is now Nukilang, with a link to the new store listing.",
+    ],
+    changed: [
+      "This is the final release of YT CC Copy. Future updates ship as Nukilang.",
     ],
   },
   {

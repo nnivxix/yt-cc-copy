@@ -8,6 +8,11 @@ import {
   type NoteData,
 } from "../../utils/storage";
 import { fetchVideoMeta } from "../../utils/youtube-api";
+import {
+  exportNotes,
+  exportFilename,
+  downloadExport,
+} from "../../utils/notes-transfer";
 
 type Entry = [string, NoteData];
 
@@ -15,6 +20,28 @@ const entries = ref<Entry[]>([]);
 const loading = ref(true);
 const deleting = ref<string | null>(null);
 const resyncing = ref<string | null>(null);
+const exporting = ref(false);
+const exportMessage = ref("");
+
+const EXPORT_SOURCE = "yt-cc-copy";
+
+async function handleExport() {
+  exporting.value = true;
+  exportMessage.value = "";
+  try {
+    const data = await exportNotes(EXPORT_SOURCE);
+    if (data.notes.length === 0) {
+      exportMessage.value = "No notes to export.";
+      return;
+    }
+    downloadExport(data, exportFilename(EXPORT_SOURCE));
+    exportMessage.value = `Exported ${data.notes.length} note${data.notes.length === 1 ? "" : "s"}. Import this file in Nukilang.`;
+  } catch {
+    exportMessage.value = "Export failed. Please try again.";
+  } finally {
+    exporting.value = false;
+  }
+}
 
 async function loadNotes() {
   loading.value = true;
@@ -100,8 +127,22 @@ onMounted(loadNotes);
   <div class="container">
     <header class="header">
       <h1 class="title">Notes</h1>
-      <button class="btn btn-secondary" @click="loadNotes">Refresh</button>
+      <div class="header-actions">
+        <button
+          class="btn btn-primary"
+          :disabled="exporting"
+          title="Download all notes as a JSON file you can import in Nukilang"
+          @click="handleExport"
+        >
+          {{ exporting ? "Exporting…" : "Export Notes" }}
+        </button>
+        <button class="btn btn-secondary" @click="loadNotes">Refresh</button>
+      </div>
     </header>
+
+    <p v-if="exportMessage" class="export-msg" role="status">
+      {{ exportMessage }}
+    </p>
 
     <div v-if="loading" class="state-msg">Loading notes…</div>
 
