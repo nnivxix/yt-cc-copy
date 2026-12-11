@@ -9,6 +9,9 @@ import { useTranslate } from "./composables/useTranslate";
 import { Mode } from "./schema";
 
 const url = browser.runtime.getURL("/index.html");
+const storeUrl = import.meta.env.FIREFOX
+  ? "https://addons.mozilla.org/en-US/firefox/addon/nukilang/"
+  : "https://chromewebstore.google.com/detail/nukilang/cidlldojliaggcdecnlipfdbopomeadi";
 const isOnVideoPage = ref(false);
 const hasNote = ref(false);
 const noteUrl = ref("");
@@ -74,6 +77,20 @@ onMounted(async () => {
   <div class="container">
     <h2 class="title">YT CC Copy <b v-if="isLocal">(Local Mode)</b></h2>
 
+    <div class="rebrand-notice">
+      <p>
+        <strong>YT CC Copy is now Nukilang.</strong>
+        This version will not get new updates.
+      </p>
+      <a :href="storeUrl" target="_blank" rel="noopener noreferrer">
+        Get Nukilang →
+      </a>
+      <p class="rebrand-hint">
+        Notes saved here do not move over automatically. Copy them before
+        switching.
+      </p>
+    </div>
+
     <template v-if="isOnVideoPage">
       <div class="action-grid">
         <button class="btn btn-primary" :disabled="status === 'loading'" @click="copyCC">
@@ -135,7 +152,7 @@ onMounted(async () => {
       <p>
         Report issues or request features on
         <a
-          href="https://github.com/nnivxix/yt-cc-copy/issues"
+          href="https://github.com/nnivxix/nukilang/issues"
           target="_blank"
           rel="noopener noreferrer"
           >GitHub.</a
@@ -152,3 +169,32 @@ onMounted(async () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.rebrand-notice {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #1b998b;
+  border-radius: 8px;
+  font-size: 0.85em;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.rebrand-notice p {
+  margin: 0 0 6px;
+}
+
+.rebrand-notice a {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1b998b;
+}
+
+.rebrand-hint {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 0.9em;
+}
+</style>
