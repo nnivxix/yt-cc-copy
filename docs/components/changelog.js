@@ -4,6 +4,17 @@
  */
 const RELEASES = [
   {
+    version: "0.3.2",
+    date: "2026-12-11",
+    added: [
+      "Export Notes button on the Manage Notes page that saves all your notes as a JSON file you can import in Nukilang.",
+      "A notice in the popup that YT CC Copy is now Nukilang, with a link to the new store listing.",
+    ],
+    changed: [
+      "This is the final release of YT CC Copy. Future updates ship as Nukilang.",
+    ],
+  },
+  {
     version: "0.3.1",
     date: "2026-12-11",
     fixed: [

@@ -10,7 +10,7 @@ class SiteHero extends HTMLElement {
                 class="version-badge"
                 href="./changelog.html"
                 title="See what's new"
-                >v0.3.1</a
+                >v0.3.2</a
               >
             </p>
             <h1>Copy YouTube captions and keep notes per video.</h1>
