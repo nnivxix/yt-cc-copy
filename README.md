@@ -22,7 +22,7 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
 - **Edit Notes Inline** — Each note opens in its own editor page where you can edit text, save, copy, re-sync video metadata, delete, or jump back to the video on YouTube.
 - **Automatic Video Metadata Sync** — Video titles and thumbnails are fetched from YouTube's public oEmbed API on first open, then cached locally. A manual **Re-sync** action refreshes metadata on demand, tracked by a `syncedAt` timestamp.
 - **Broad YouTube URL Support** — Works across `/watch`, `/embed`, and `/shorts` URLs, including privacy-friendly `youtube-nocookie.com` embeds.
-- **Cross-Browser Support** — Officially published on the [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-cc-copy/phogekaakimfbfjolkjcnlbjdoipjgnf) (Manifest V3) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/youtube-cc-copy/) (Manifest V2), built on the WXT framework.
+- **Cross-Browser Support** — Officially published on the [Chrome Web Store](https://chromewebstore.google.com/detail/cidlldojliaggcdecnlipfdbopomeadi) (Manifest V3) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/nukilang/) (Manifest V2), built on the WXT framework.
 - **Local-First & Private** — All notes live in `browser.storage.local`. No servers, no accounts, no telemetry. Video metadata is fetched directly from YouTube's public oEmbed endpoint (no API key required). Caption data stays on your device unless you explicitly click **Translate**, which opens Google Translate with the caption text.
 - **Clean, Focused Popup UI** — One-click **Copy CC**, **Add to Note**, and **Translate** actions, a read-only note preview with clear empty state, contextual status feedback ("Copied", "Added", loading), inline error messages with auto-dismiss, and quick links to Manage/Edit Notes and GitHub issues.
 
@@ -36,10 +36,10 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
 ## Download
 
 <p align="center">
-    <a href="https://chromewebstore.google.com/detail/youtube-cc-copy/phogekaakimfbfjolkjcnlbjdoipjgnf?authuser=0&hl=en" target="_blank">
+    <a href="https://chromewebstore.google.com/detail/cidlldojliaggcdecnlipfdbopomeadi" target="_blank">
         <img src="https://github.com/nnivxix/nukilang/blob/main/assets/chrome-extension.png?raw=true" alt="Chrome Web Store">
     </a> 
-    <a href="https://addons.mozilla.org/en-US/firefox/addon/youtube-cc-copy/" target="_blank">
+    <a href="https://addons.mozilla.org/en-US/firefox/addon/nukilang/" target="_blank">
         <img src="https://github.com/nnivxix/nukilang/blob/main/assets/firefox-add-ons.png?raw=true" alt="Firefox Add-ons">
     </a>
 </p>
