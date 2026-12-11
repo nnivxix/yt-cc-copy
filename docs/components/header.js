@@ -7,6 +7,7 @@ class SiteHeader extends HTMLElement {
       page === "index"
         ? [
             { href: "#features", label: "Features" },
+            { href: "#screenshots", label: "Screenshots" },
             { href: "#install", label: "Install" },
             { href: "#faq", label: "FAQ" },
             { href: "./changelog.html", label: "Changelog" },

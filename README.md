@@ -36,6 +36,29 @@ A browser extension that lets you copy YouTube closed captions (CC) to your clip
 - **Local-First & Private** — All notes live in `browser.storage.local`. No servers, no accounts, no telemetry. Video metadata is fetched directly from YouTube's public oEmbed endpoint (no API key required). Caption data stays on your device unless you explicitly click **Translate**, which opens Google Translate with the caption text.
 - **Clean, Focused Popup UI** — One-click **Copy CC**, **Add to Note**, and **Translate** actions, a read-only note preview with clear empty state, contextual status feedback ("Copied", "Added", loading), inline error messages with auto-dismiss, and quick links to Manage/Edit Notes and GitHub issues.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/assets/screenshots/1-popup-on-video-page-2000.webp" alt="Nukilang popup open on a YouTube video" width="800">
+  <br>
+  <em>Copy, translate, or save visible captions straight from the popup.</em>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/2-manage-notes-2000.webp" alt="Manage Notes dashboard">
+      <br>
+      <em>Browse every saved note with its video thumbnail and title.</em>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/3-note-editor-2000.webp" alt="Note editor">
+      <br>
+      <em>Edit, copy, or re-sync a note in its own editor page.</em>
+    </td>
+  </tr>
+</table>
+
 ## Technical Highlights
 
 - **Stack** — Vue 3 + TypeScript + WXT.

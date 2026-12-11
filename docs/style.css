@@ -310,10 +310,35 @@ h1 {
   color: var(--muted);
 }
 
+.shot-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot-wide {
+  grid-column: 1 / -1;
+}
+
+.shot a {
+  display: block;
+  border-radius: calc(var(--radius) - 4px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
 .shot img {
   display: block;
   width: 100%;
   height: auto;
+  transition: transform 0.2s ease;
+}
+
+.shot a:hover img,
+.shot a:focus-visible img {
+  transform: scale(1.015);
 }
 
 .shot figcaption {
