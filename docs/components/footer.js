@@ -6,6 +6,10 @@ class SiteFooter extends HTMLElement {
       page === "index"
         ? `<li><a href="./privacy-policy.html">Privacy Policy</a></li>`
         : "";
+    const changelogLink =
+      page === "changelog"
+        ? ""
+        : `<li><a href="./changelog.html">Changelog</a></li>`;
 
     this.innerHTML = `
       <footer class="site-footer" id="contact">
@@ -19,6 +23,7 @@ class SiteFooter extends HTMLElement {
               <li><a href="${prefix}#features">Features</a></li>
               <li><a href="${prefix}#install">Install</a></li>
               <li><a href="${prefix}#faq">FAQ</a></li>
+              ${changelogLink}
               ${privacyLink}
               <li>
                 <a

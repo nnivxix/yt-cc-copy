@@ -43,7 +43,8 @@ a {
 site-hero,
 site-features,
 site-install,
-site-faq {
+site-faq,
+site-changelog {
   display: block;
 }
 
@@ -123,6 +124,13 @@ site-faq {
   letter-spacing: 0.04em;
   color: var(--text);
   vertical-align: middle;
+  text-decoration: none;
+}
+
+a.version-badge:hover,
+a.version-badge:focus-visible {
+  border-color: #bac3d8;
+  background: #f3f6fd;
 }
 
 h1 {
@@ -320,6 +328,86 @@ h1 {
 .faq-list p {
   margin: 8px 0 0;
   color: var(--muted);
+}
+
+.release-list {
+  display: grid;
+  gap: 16px;
+}
+
+.release {
+  padding: 20px 22px;
+  /* Keep the sticky header from covering #vX.Y.Z anchor targets. */
+  scroll-margin-top: 90px;
+}
+
+.release-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.release-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.release-header h3 a {
+  text-decoration: none;
+}
+
+.release-header h3 a:hover,
+.release-header h3 a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.release-header time {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.release-group {
+  margin-top: 12px;
+}
+
+.release-tag {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.release-tag-added {
+  background: #e3f6e8;
+  color: #1c6b34;
+}
+
+.release-tag-changed {
+  background: #e6edfb;
+  color: #2a4f9e;
+}
+
+.release-tag-fixed {
+  background: #fdeaea;
+  color: var(--accent-dark);
+}
+
+.release-group ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.release-group li + li {
+  margin-top: 4px;
 }
 
 .site-footer {
