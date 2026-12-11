@@ -17,13 +17,7 @@ const MODE: Mode = import.meta.env.WXT_MODE;
 
 const isLocal = computed(() => MODE == "LOCAL");
 
-const {
-  status,
-  errorMessage: ccErrorMessage,
-  ccCopied,
-  copyCC,
-  getCC,
-} = useCc();
+const { status, errorMessage: ccErrorMessage, ccCopied, copyCC, getCC } = useCc();
 const {
   errorMessage: noteErrorMessage,
   noteText,
@@ -44,10 +38,7 @@ const {
 } = useTranslate(getCC);
 
 const errorText = computed(
-  () =>
-    ccErrorMessage.value ||
-    noteErrorMessage.value ||
-    translateErrorMessage.value,
+  () => ccErrorMessage.value || noteErrorMessage.value || translateErrorMessage.value,
 );
 
 function onTranslateTargetChange(event: Event) {
@@ -60,9 +51,7 @@ onMounted(async () => {
   isOnVideoPage.value = !!(tab?.url && isYouTubeVideoPage(tab.url));
   if (isOnVideoPage.value && tab?.url) {
     const key = videoKey(tab.url);
-    noteUrl.value = browser.runtime.getURL(
-      `/note.html?id=${encodeURIComponent(key)}`,
-    );
+    noteUrl.value = browser.runtime.getURL(`/note.html?id=${encodeURIComponent(key)}`);
     const existing = await getNote(key);
     hasNote.value = !!existing;
     loadNote();
@@ -99,11 +88,7 @@ onMounted(async () => {
           aria-label="Translate to"
           @change="onTranslateTargetChange"
         >
-          <option
-            v-for="lang in translateLanguages"
-            :key="lang.code"
-            :value="lang.code"
-          >
+          <option v-for="lang in translateLanguages" :key="lang.code" :value="lang.code">
             {{ lang.label }}
           </option>
         </select>
@@ -148,9 +133,7 @@ onMounted(async () => {
         <a :href="url" target="_blank" rel="noopener noreferrer">Manage Notes</a>
       </p>
       <p v-if="hasNote">
-        <a :href="noteUrl" target="_blank" rel="noopener noreferrer">
-          Edit Notes
-        </a>
+        <a :href="noteUrl" target="_blank" rel="noopener noreferrer"> Edit Notes </a>
       </p>
     </div>
   </div>
